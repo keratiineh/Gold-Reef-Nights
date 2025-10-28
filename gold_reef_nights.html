@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Reef City Nights - Where Nightfall Sparks New Thrills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --royal-blue: #0a1628;
+            --deep-blue: #152238;
+            --gold: #d4af37;
+            --light-gold: #f4e4b5;
+            --white: #ffffff;
+            --text-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, var(--royal-blue) 0%, var(--deep-blue) 100%);
+            color: var(--text-gray);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--light-gold);
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .ferris-wheel {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: rotate 20s linear infinite;
+        }
+
+        .ferris-wheel::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-style: italic;
+            margin-bottom: 3rem;
+            color: var(--light-gold);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Tickets Section */
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ticket-card {
+            background: linear-gradient(135deg, rgba(21, 34, 56, 0.8), rgba(10, 22, 40, 0.9));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .ticket-card:hover::before {
+            opacity: 1;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--light-gold);
+        }
+
+        .ticket-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 1.5rem 0;
+        }
+
+        .ticket-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .ticket-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .ticket-card li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(21, 34, 56, 0.7), rgba(10, 22, 40, 0.8));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            transform: scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Attractions Section */
+        .attractions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .attraction-item {
+            background: rgba(21, 34, 56, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .attraction-item:hover {
+            background: rgba(21, 34, 56, 0.9);
+            transform: translateX(10px);
+        }
+
+        .attraction-item h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4caf50;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            color: #4caf50;
+        }
+
+        /* Social Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: rgba(21, 34, 56, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .stars-rating {
+            color: var(--gold);
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.95);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-info {
+            margin-top: 1.5rem;
+            line-height: 2;
+        }
+
+        .footer-info a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-info a:hover {
+            color: var(--light-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .ferris-wheel {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="ferris-wheel"></div>
+        <div class="hero-content">
+            <h1>Gold Reef City Nights</h1>
+            <p class="tagline">Where Nightfall Sparks New Thrills</p>
+            <div class="hero-buttons">
+                <a href="#tickets" class="btn"><span>🎟️ Buy Tickets</span></a>
+                <a href="#attractions" class="btn"><span>🗺️ Explore the Park</span></a>
+                <a href="#events" class="btn"><span>🌃 Theme Nights</span></a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section id="tickets">
+        <h2>Choose Your Experience</h2>
+        <div class="tickets-grid">
+            <div class="ticket-card">
+                <h3>Standard Night Pass</h3>
+                <div class="price">R300</div>
+                <ul>
+                    <li>6 PM – 10 PM access</li>
+                    <li>All nighttime rides</li>
+                    <li>Live shows included</li>
+                    <li>Food market access</li>
+                </ul>
+                <a href="#" class="btn"><span>Book Now</span></a>
+            </div>
+
+            <div class="ticket-card">
+                <h3>Premium Night Experience</h3>
+                <div class="price">R450</div>
+                <ul>
+                    <li>Exclusive zones access</li>
+                    <li>Priority ride queues</li>
+                    <li>Themed night events</li>
+                    <li>VIP viewing areas</li>
+                    <li>Welcome cocktail</li>
+                </ul>
+                <a href="#" class="btn"><span>Book Now</span></a>
+            </div>
+
+            <div class="ticket-card">
+                <h3>VIP Gold Pass</h3>
+                <div class="price">R600</div>
+                <ul>
+                    <li>All-access rides</li>
+                    <li>Lounge entry</li>
+                    <li>Photo booth access</li>
+                    <li>Free refreshments</li>
+                    <li>Exclusive merchandise</li>
+                    <li>Meet & greet opportunities</li>
+                </ul>
+                <a href="#" class="btn"><span>Book Now</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+        <h2>Weekly Theme Nights</h2>
+        <div class="events-grid">
+            <div class="event-card">
+                <div class="event-icon">🎭</div>
+                <h3>Dress-Up & Glow</h3>
+                <p>Cosplay, glow paint, and dance floor vibes. Express yourself under the neon lights!</p>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon">🌍</div>
+                <h3>Culture in Colour</h3>
+                <p>African fusion music, dance, and street food. Celebrate our rich heritage!</p>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon">🕺</div>
+                <h3>Throwback Beats</h3>
+                <p>2000s & 2010s night nostalgia. Relive the classics with friends!</p>
+            </div>
+
+            <div class="event-card">
+                <div class="event-icon">🎡</div>
+                <h3>Haunted Gold Reef</h3>
+                <h3>Halloween Special</h3>
+                <p>Thrill night with haunted mazes and spooky surprises. Dare to enter?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions">
+        <h2>Night-Time Attractions</h2>
+        <div class="attractions-list">
+            <div class="attraction-item">
+                <h4>✨ Illuminated Ferris Wheel</h4>
+                <p>Stunning city views at night</p>
+                <span class="status-badge">Open</span>
+            </div>
+
+            <div class="attraction-item">
+                <h4>🎢 Golden Loop</h4>
+                <p>Coaster with LED lighting</p>
+                <span class="status-badge">Open</span>
+            </div>
+
+            <div class="attraction-item">
+                <h4>🗼 Tower of Terror</h4>
+                <p>Drop ride with night effects</p>
+                <span class="status-badge">Open</span>
+            </div>
+
+            <div class="attraction-item">
+                <h4>🍔 Night Food Market</h4>
+                <p>Gourmet street food stalls</p>
+                <span class="status-badge">Open</span>
+            </div>
+
+            <div class="attraction-item">
+                <h4>🎤 Live Stage</h4>
+                <p>Performances & DJ sets</p>
+                <span class="status-badge">Show at 8 PM</span>
+            </div>
+
+            <div class="attraction-item">
+                <h4>🎪 Silent Disco Zone</h4>
+                <p>Wireless headphone party</p>
+                <span class="status-badge">Open</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section id="social">
+        <h2>What Visitors Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">"Best night out in Joburg! The atmosphere was electric and the rides at night are a completely different experience. Can't wait to come back!"</p>
+                <p class="testimonial-author">– Thabo M.</p>
+                <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Loved the silent disco and food stalls! The culture night was amazing - great music, food, and vibes. Perfect date night spot!"</p>
+                <p class="testimonial-author">– Lesedi P.</p>
+                <div class="stars-rating">⭐⭐⭐⭐</div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"The VIP experience was worth every cent. Priority access meant more time enjoying the rides and less time waiting. Highly recommend!"</p>
+                <p class="testimonial-author">– Zanele K.</p>
+                <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Throwback night brought back so many memories! Great mix of nostalgia and new experiences. The ferris wheel at night is breathtaking!"</p>
+                <p class="testimonial-author">– David N.</p>
+                <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="btn"><span>📸 Share Your Moment</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">Powered by Noctis Strategies</div>
+        <div class="footer-info">
+            📍 Johannesburg, South Africa<br>
+            📧 <a href="mailto:info@noctisstrategies.com">info@noctisstrategies.com</a><br>
+            🌐 <a href="http://www.noctisstrategies.com" target="_blank">www.noctisstrategies.com</a>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+            © 2025 Noctis Strategies. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Generate random stars
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 100;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+
+        // Initialize
+        createStars();
+
+        // Add hover glow effect to buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 0 30px rgba(212, 175, 55, 0.6)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+    </script>
+</body>
+</html>
